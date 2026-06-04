@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULK Student Registration</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #0a2a5e; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .card { background: #fff; border-radius: 16px; padding: 28px 24px; width: 100%; max-width: 480px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+  .logo { text-align: center; margin-bottom: 20px; }
+  .logo h1 { color: #0a2a5e; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+  .logo p  { color: #555; font-size: 13px; margin-top: 4px; }
+  .logo .badge { display: inline-block; background: #e8f0fe; color: #0a2a5e; border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 600; margin-top: 8px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: #333; margin-bottom: 4px; margin-top: 14px; }
+  input, select { width: 100%; padding: 11px 14px; border: 1.5px solid #dde; border-radius: 8px; font-size: 15px; outline: none; transition: border 0.2s; }
+  input:focus, select:focus { border-color: #0a2a5e; }
+  .courses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+  .course-item { display: flex; align-items: center; gap: 8px; background: #f5f7ff; border: 1.5px solid #dde; border-radius: 8px; padding: 8px 10px; cursor: pointer; }
+  .course-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: #0a2a5e; cursor: pointer; }
+  .course-item span { font-size: 12px; color: #333; line-height: 1.3; }
+  .course-item:has(input:checked) { background: #e8f0fe; border-color: #0a2a5e; }
+  .section-title { font-size: 12px; font-weight: 700; color: #0a2a5e; text-transform: uppercase; letter-spacing: 1px; margin-top: 18px; margin-bottom: 6px; border-bottom: 2px solid #e8f0fe; padding-bottom: 4px; }
+  .year-courses { display: none; }
+  .year-courses.active { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  button[type=submit] { width: 100%; padding: 14px; background: #0a2a5e; color: #fff; font-size: 16px; font-weight: 700; border: none; border-radius: 10px; cursor: pointer; margin-top: 22px; letter-spacing: 0.5px; transition: background 0.2s; }
+  button[type=submit]:hover { background: #0d3a84; }
+  .required { color: #c00; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">
+    <h1>🎓 ULK</h1>
+    <p>Université Libre de Kigali</p>
+    <span class="badge">📱 QR Self-Registration</span>
+  </div>
+
+  <form method="POST" action="/submit">
+    <div class="section-title">Personal Information</div>
+
+    <label>First Name <span class="required">*</span></label>
+    <input type="text" name="firstName" required placeholder="e.g. Jean Pierre">
+
+    <label>Last Name <span class="required">*</span></label>
+    <input type="text" name="lastName" required placeholder="e.g. Habimana">
+
+    <label>Email Address <span class="required">*</span></label>
+    <input type="email" name="email" required placeholder="student@ulk.ac.rw">
+
+    <label>Phone Number <span class="required">*</span></label>
+    <input type="tel" name="phone" required placeholder="e.g. 0788123456">
+
+    <div class="section-title">Academic Information</div>
+
+    <label>Program <span class="required">*</span></label>
+    <select name="program" required>
+      <option value="">-- Select your program --</option>
+      <option>BCS - Computer Science</option>
+      <option>BIT - Information Technology</option>
+      <option>BSE - Software Engineering</option>
+      <option>BBIS - Business Information Systems</option>
+      <option>BEE - Electrical Engineering</option>
+    </select>
+
+    <label>Year of Study <span class="required">*</span></label>
+    <select name="year" id="yearSelect" required onchange="showCourses(this.value)">
+      <option value="">-- Select year --</option>
+      <option value="1">Year 1</option>
+      <option value="2">Year 2</option>
+      <option value="3">Year 3</option>
+      <option value="4">Year 4</option>
+    </select>
+
+    <div class="section-title">Course Selection</div>
+
+    <div id="y1" class="year-courses">
+      <label style="font-size:12px;color:#555;margin-top:0">Select your Year 1 courses:</label>
+      <div class="courses-grid">
+        <label class="course-item"><input type="checkbox" name="courses" value="Programming Fundamentals (C++)"><span>Programming Fundamentals (C++)</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Mathematics for Computing I"><span>Mathematics for Computing I</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Intro to Computer Systems"><span>Intro to Computer Systems</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="English Communication I"><span>English Communication I</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Logic & Problem Solving"><span>Logic & Problem Solving</span></label>
+      </div>
+    </div>
+
+    <div id="y2" class="year-courses">
+      <label style="font-size:12px;color:#555;margin-top:0">Select your Year 2 courses:</label>
+      <div class="courses-grid">
+        <label class="course-item"><input type="checkbox" name="courses" value="Data Structures & Algorithms"><span>Data Structures & Algorithms</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Database Management Systems"><span>Database Management Systems</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Web Technologies"><span>Web Technologies</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Computer Networks I"><span>Computer Networks I</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Operating Systems"><span>Operating Systems</span></label>
+      </div>
+    </div>
+
+    <div id="y3" class="year-courses">
+      <label style="font-size:12px;color:#555;margin-top:0">Select your Year 3 courses:</label>
+      <div class="courses-grid">
+        <label class="course-item"><input type="checkbox" name="courses" value="Software Engineering"><span>Software Engineering</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Advanced Databases"><span>Advanced Databases</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="System Analysis & Design"><span>System Analysis & Design</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Computer Networks II"><span>Computer Networks II</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Research Methods"><span>Research Methods</span></label>
+      </div>
+    </div>
+
+    <div id="y4" class="year-courses">
+      <label style="font-size:12px;color:#555;margin-top:0">Select your Year 4 courses:</label>
+      <div class="courses-grid">
+        <label class="course-item"><input type="checkbox" name="courses" value="Final Year Project"><span>Final Year Project</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Advanced Topics in CS"><span>Advanced Topics in CS</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="ICT Policy & Ethics"><span>ICT Policy & Ethics</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Entrepreneurship in ICT"><span>Entrepreneurship in ICT</span></label>
+        <label class="course-item"><input type="checkbox" name="courses" value="Distributed Systems"><span>Distributed Systems</span></label>
+      </div>
+    </div>
+
+    <button type="submit">✅ Submit Registration</button>
+  </form>
+</div>
+<script>
+function showCourses(y) {
+  ['y1','y2','y3','y4'].forEach(id => document.getElementById(id).classList.remove('active'));
+  if (y) document.getElementById('y'+y).classList.add('active');
+}
+</script>
+</body>
+</html>
